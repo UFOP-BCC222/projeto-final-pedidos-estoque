@@ -1,0 +1,48 @@
+cabal-version:      3.0
+name:               projeto-final-pedidos-estoque
+version:            0.1.0.0
+build-type:         Simple
+license:            NONE
+author:             BCC111
+synopsis:           Trabalho final de Programacao Funcional: pedidos e controle de estoque
+category:           Education
+extra-source-files: dados/*.tsv, relatorio/RELATORIO.md
+
+common warnings
+    ghc-options:      -Wall
+
+library
+    import:           warnings
+    exposed-modules:
+        Loja.Tipos
+        Loja.Consultas
+        Loja.Validacao
+        Loja.Pedidos
+        Loja.Relatorios
+        Loja.Persistencia
+    hs-source-dirs:   src
+    build-depends:
+        base >= 4.16 && < 5,
+        directory >= 1.3 && < 2,
+        filepath >= 1.4 && < 2
+    default-language: Haskell2010
+
+executable projeto-final-pedidos-estoque
+    import:           warnings
+    main-is:          Main.hs
+    hs-source-dirs:   app
+    build-depends:
+        base >= 4.16 && < 5,
+        projeto-final-pedidos-estoque
+    default-language: Haskell2010
+
+test-suite projeto-final-pedidos-estoque-test
+    import:           warnings
+    type:             exitcode-stdio-1.0
+    main-is:          MainSpec.hs
+    hs-source-dirs:   test
+    build-depends:
+        base >= 4.16 && < 5,
+        hspec >= 2.10 && < 3,
+        projeto-final-pedidos-estoque
+    default-language: Haskell2010

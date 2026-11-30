@@ -1,0 +1,54 @@
+{
+  "tests": [
+    {
+      "name": "01-consultas-estoque",
+      "setup": "",
+      "run": "LANG=C.UTF-8 cabal run projeto-final-pedidos-estoque:test:projeto-final-pedidos-estoque-test -- --no-color --match \"01-consultas-estoque\"",
+      "input": "",
+      "output": "10 examples, 0 failures",
+      "comparison": "included",
+      "timeout": 120,
+      "points": 10
+    },
+    {
+      "name": "02-validacoes-solicitacao",
+      "setup": "",
+      "run": "LANG=C.UTF-8 cabal run projeto-final-pedidos-estoque:test:projeto-final-pedidos-estoque-test -- --no-color --match \"02-validacoes-solicitacao\"",
+      "input": "",
+      "output": "10 examples, 0 failures",
+      "comparison": "included",
+      "timeout": 120,
+      "points": 10
+    },
+    {
+      "name": "03-pedidos-regras",
+      "setup": "",
+      "run": "LANG=C.UTF-8 cabal run projeto-final-pedidos-estoque:test:projeto-final-pedidos-estoque-test -- --no-color --match \"03-pedidos-regras\"",
+      "input": "",
+      "output": "15 examples, 0 failures",
+      "comparison": "included",
+      "timeout": 120,
+      "points": 15
+    },
+    {
+      "name": "04-relatorios-persistencia",
+      "setup": "",
+      "run": "LANG=C.UTF-8 cabal run projeto-final-pedidos-estoque:test:projeto-final-pedidos-estoque-test -- --no-color --match \"04-relatorios-persistencia\"",
+      "input": "",
+      "output": "5 examples, 0 failures",
+      "comparison": "included",
+      "timeout": 120,
+      "points": 5
+    },
+    {
+      "name": "05-contextos-contratos",
+      "setup": "",
+      "run": "LANG=C.UTF-8 cabal run projeto-final-pedidos-estoque:test:projeto-final-pedidos-estoque-test -- --no-color --match \"05-contextos-contratos\"",
+      "input": "",
+      "output": "10 examples, 0 failures",
+      "comparison": "included",
+      "timeout": 120,
+      "points": 10
+    }
+  ]
+}

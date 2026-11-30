@@ -1,0 +1,46 @@
+name: Autograding - Projeto final de Programação Funcional
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  checks: write
+  actions: read
+  contents: read
+
+jobs:
+  autograding:
+    name: Verificação e pontuação automática
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obter arquivos
+        uses: actions/checkout@v4
+
+      - name: Configurar GHC e Cabal
+        uses: haskell-actions/setup@v2
+        with:
+          ghc-version: '9.14.1'
+          cabal-version: '3.18.2.0'
+
+      - name: Cache do Cabal
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cabal/packages
+            ~/.cabal/store
+            dist-newstyle
+          key: ${{ runner.os }}-ghc-9.14.1-${{ hashFiles('**/projeto-final-pedidos-estoque.cabal') }}
+          restore-keys: |
+            ${{ runner.os }}-ghc-9.14.1-
+
+      - name: Atualizar índice de pacotes
+        run: cabal update
+
+      # Não executar `cabal test` como passo bloqueante aqui:
+      # TODOs devem permitir pontuação parcial pelos grupos do JSON.
+      - name: Preparar os testes
+        run: cabal build all --enable-tests
+
+      - name: Corrigir grupos de testes
+        uses: education/autograding@v1
